@@ -4,9 +4,9 @@ export const theme = {
     background: '#1A1A1A',
     card: '#2A2A2A',
 
-    // Accent colors
-    primary: '#007AFF',
-    primaryDark: '#0056B3',
+    // Accent colors - YC Orange
+    primary: '#FF6600',
+    primaryDark: '#CC5200',
 
     // Text colors
     text: '#FFFFFF',

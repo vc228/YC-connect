@@ -140,9 +140,9 @@ export default function MessageBoardScreen() {
 
     return (
       <View style={styles.emptyState}>
-        <Text style={styles.emptyStateText}>No messages yet</Text>
+        <Text style={styles.emptyStateText}>No posts yet</Text>
         <Text style={styles.emptyStateSubtext}>
-          Tap the + button to create your first pulse
+          Tap the + button to share with the YC community
         </Text>
       </View>
     );
@@ -154,8 +154,8 @@ export default function MessageBoardScreen() {
 
       {/* Header */}
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
-        <Text style={styles.headerTitle}>Pulseconnect</Text>
-        <Text style={styles.headerSubtitle}>Message Board</Text>
+        <Text style={styles.headerTitle}>YC Connect</Text>
+        <Text style={styles.headerSubtitle}>YC Community Board</Text>
       </Animated.View>
 
       {/* Posts feed */}

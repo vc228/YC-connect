@@ -93,8 +93,8 @@ export default function WelcomeScreen() {
           entering={FadeInUp.duration(800).delay(200)}
           style={styles.header}
         >
-          <Text style={styles.title}>Pulseconnect</Text>
-          <Text style={styles.subtitle}>Connect with your pulse</Text>
+          <Text style={styles.title}>YC Connect</Text>
+          <Text style={styles.subtitle}>Connect with the YC community</Text>
         </Animated.View>
 
         <Animated.View
