@@ -19,11 +19,17 @@ import { theme } from '@/lib/theme';
 export default function WelcomeScreen() {
   const router = useRouter();
   const [nickname, setNickname] = useState('');
+  const [companyName, setCompanyName] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const handleConnect = async () => {
     if (!nickname.trim()) {
       Alert.alert('Error', 'Please enter a nickname');
+      return;
+    }
+
+    if (!companyName.trim()) {
+      Alert.alert('Error', 'Please enter your company name');
       return;
     }
 
@@ -45,10 +51,13 @@ export default function WelcomeScreen() {
       let user: PulseConnectUser;
 
       if (existingUser) {
-        // Update last_active for existing user
+        // Update last_active and company_name for existing user
         const { data: updatedUser, error: updateError } = await supabase
           .from('pulseconnect_users')
-          .update({ last_active: new Date().toISOString() })
+          .update({
+            last_active: new Date().toISOString(),
+            company_name: companyName.trim(),
+          })
           .eq('id', existingUser.id)
           .select()
           .single();
@@ -59,7 +68,12 @@ export default function WelcomeScreen() {
         // Create new user
         const { data: newUser, error: insertError } = await supabase
           .from('pulseconnect_users')
-          .insert([{ nickname: nickname.trim() }])
+          .insert([
+            {
+              nickname: nickname.trim(),
+              company_name: companyName.trim(),
+            },
+          ])
           .select()
           .single();
 
@@ -107,9 +121,22 @@ export default function WelcomeScreen() {
             placeholderTextColor={theme.colors.textSecondary}
             value={nickname}
             onChangeText={setNickname}
-            autoCapitalize="none"
+            autoCapitalize="words"
             autoCorrect={false}
-            maxLength={20}
+            maxLength={30}
+            editable={!isLoading}
+            returnKeyType="next"
+          />
+
+          <TextInput
+            style={styles.input}
+            placeholder="Enter your company name"
+            placeholderTextColor={theme.colors.textSecondary}
+            value={companyName}
+            onChangeText={setCompanyName}
+            autoCapitalize="words"
+            autoCorrect={false}
+            maxLength={50}
             editable={!isLoading}
             returnKeyType="go"
             onSubmitEditing={handleConnect}

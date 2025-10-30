@@ -18,17 +18,19 @@ interface PostCardProps {
 }
 
 export default function PostCard({ post, index }: PostCardProps) {
-  const handleOpenLinkedIn = async () => {
+  const handleOpenLink = async () => {
+    if (!post.linkedin_url) return;
+
     try {
       const supported = await Linking.canOpenURL(post.linkedin_url);
       if (supported) {
         await Linking.openURL(post.linkedin_url);
       } else {
-        Alert.alert('Error', 'Unable to open LinkedIn URL');
+        Alert.alert('Error', 'Unable to open URL');
       }
     } catch (error) {
-      console.error('Error opening LinkedIn URL:', error);
-      Alert.alert('Error', 'Failed to open LinkedIn URL');
+      console.error('Error opening URL:', error);
+      Alert.alert('Error', 'Failed to open URL');
     }
   };
 
@@ -49,6 +51,9 @@ export default function PostCard({ post, index }: PostCardProps) {
           </View>
           <View>
             <Text style={styles.nickname}>{post.nickname}</Text>
+            {post.company_name && (
+              <Text style={styles.companyName}>{post.company_name}</Text>
+            )}
             <Text style={styles.timestamp}>
               {formatRelativeTime(post.created_at)}
             </Text>
@@ -58,13 +63,15 @@ export default function PostCard({ post, index }: PostCardProps) {
 
       <Text style={styles.message}>{post.message}</Text>
 
-      <TouchableOpacity
-        style={styles.linkedInButton}
-        onPress={handleOpenLinkedIn}
-        activeOpacity={0.8}
-      >
-        <Text style={styles.linkedInButtonText}>View on LinkedIn</Text>
-      </TouchableOpacity>
+      {post.linkedin_url && (
+        <TouchableOpacity
+          style={styles.linkButton}
+          onPress={handleOpenLink}
+          activeOpacity={0.8}
+        >
+          <Text style={styles.linkButtonText}>Open Link</Text>
+        </TouchableOpacity>
+      )}
     </Animated.View>
   );
 }
@@ -109,6 +116,12 @@ const styles = StyleSheet.create({
     color: theme.colors.text,
     marginBottom: 2,
   },
+  companyName: {
+    fontSize: theme.fontSize.sm,
+    color: theme.colors.textSecondary,
+    fontWeight: theme.fontWeight.regular,
+    marginBottom: 2,
+  },
   timestamp: {
     fontSize: theme.fontSize.xs,
     color: theme.colors.textSecondary,
@@ -120,7 +133,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
     marginBottom: theme.spacing.md,
   },
-  linkedInButton: {
+  linkButton: {
     backgroundColor: theme.colors.primary,
     borderRadius: theme.borderRadius.sm,
     paddingVertical: theme.spacing.sm,
@@ -129,7 +142,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignSelf: 'flex-start',
   },
-  linkedInButtonText: {
+  linkButtonText: {
     color: theme.colors.text,
     fontSize: theme.fontSize.sm,
     fontWeight: theme.fontWeight.semibold,

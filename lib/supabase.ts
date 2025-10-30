@@ -16,6 +16,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 export interface PulseConnectUser {
   id: string;
   nickname: string;
+  company_name?: string;
   created_at: string;
   last_active: string;
 }

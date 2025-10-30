@@ -22,7 +22,7 @@ import Animated, {
 import { theme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { getSession } from '@/lib/session';
-import { isValidLinkedInUrl } from '@/lib/utils';
+import { isValidUrl } from '@/lib/utils';
 
 interface CreatePostModalProps {
   visible: boolean;
@@ -36,7 +36,7 @@ export default function CreatePostModal({
   onPostCreated,
 }: CreatePostModalProps) {
   const [message, setMessage] = useState('');
-  const [linkedinUrl, setLinkedinUrl] = useState('');
+  const [url, setUrl] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const translateY = useSharedValue(1000);
@@ -77,13 +77,9 @@ export default function CreatePostModal({
       return;
     }
 
-    if (!linkedinUrl.trim()) {
-      Alert.alert('Error', 'Please enter a LinkedIn URL');
-      return;
-    }
-
-    if (!isValidLinkedInUrl(linkedinUrl.trim())) {
-      Alert.alert('Error', 'Please enter a valid LinkedIn URL');
+    // Validate URL only if provided
+    if (url.trim() && !isValidUrl(url.trim())) {
+      Alert.alert('Error', 'Please enter a valid URL');
       return;
     }
 
@@ -96,19 +92,32 @@ export default function CreatePostModal({
         return;
       }
 
-      const { error } = await supabase.from('posts').insert([
-        {
-          nickname: session.nickname,
-          message: message.trim(),
-          linkedin_url: linkedinUrl.trim(),
-        },
-      ]);
+      const postData: {
+        nickname: string;
+        company_name?: string;
+        message: string;
+        linkedin_url?: string;
+      } = {
+        nickname: session.nickname,
+        message: message.trim(),
+      };
+
+      // Add optional fields if they exist
+      if (session.company_name) {
+        postData.company_name = session.company_name;
+      }
+
+      if (url.trim()) {
+        postData.linkedin_url = url.trim();
+      }
+
+      const { error } = await supabase.from('posts').insert([postData]);
 
       if (error) throw error;
 
       // Clear form
       setMessage('');
-      setLinkedinUrl('');
+      setUrl('');
 
       // Call callback if provided
       onPostCreated?.();
@@ -166,14 +175,14 @@ export default function CreatePostModal({
             <Text style={styles.charCount}>{message.length}/280</Text>
 
             <Text style={[styles.label, styles.labelSpacing]}>
-              LinkedIn URL
+              URL (optional)
             </Text>
             <TextInput
               style={styles.input}
-              placeholder="https://linkedin.com/..."
+              placeholder="https://..."
               placeholderTextColor={theme.colors.textSecondary}
-              value={linkedinUrl}
-              onChangeText={setLinkedinUrl}
+              value={url}
+              onChangeText={setUrl}
               keyboardType="url"
               autoCapitalize="none"
               autoCorrect={false}

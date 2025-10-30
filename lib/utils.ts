@@ -36,16 +36,12 @@ export function formatRelativeTime(timestamp: string): string {
 }
 
 /**
- * Validate a LinkedIn URL
+ * Validate any URL
  */
-export function isValidLinkedInUrl(url: string): boolean {
+export function isValidUrl(url: string): boolean {
   try {
     const urlObj = new URL(url);
-    return (
-      urlObj.hostname === 'linkedin.com' ||
-      urlObj.hostname === 'www.linkedin.com' ||
-      urlObj.hostname.endsWith('.linkedin.com')
-    );
+    return urlObj.protocol === 'http:' || urlObj.protocol === 'https:';
   } catch {
     return false;
   }
