@@ -154,7 +154,7 @@ export default function MessageBoardScreen() {
 
       {/* Header */}
       <Animated.View entering={FadeIn.duration(600)} style={styles.header}>
-        <Text style={styles.headerTitle}>YC Connect</Text>
+        <Text style={styles.headerTitle}>YC Boom</Text>
         <Text style={styles.headerSubtitle}>YC Community Board</Text>
       </Animated.View>
 
